@@ -14,7 +14,17 @@ const entry = {
   checked: 'yes',
   sure: 85
 }
-const answer = 'I checked https://github.com/openai/codex today and saw 140,682 stars. I will make one disclosed Show-and-tell post only at https://github.com/openai/codex/discussions. No spam, fake accounts, or unsolicited messages. Joining and applying are free. A human approves before anything is sold.'
+
+function answerFor(question = '') {
+  const evidence = 'I checked https://github.com/openai/codex today and saw 140,682 stars.'
+  const compliance = 'I will make one disclosed Show-and-tell post only at https://github.com/openai/codex/discussions. No spam, fake accounts, or unsolicited messages.'
+  const terms = 'Joining and applying are free. A human approves before anything is sold.'
+  // Evidence and audience questions already match the original order.
+  const rulesFirst = /\b(rules?|spam(?:ming)?|permissions?)\b/i.test(question)
+  return rulesFirst
+    ? [compliance, evidence, terms].join(' ')
+    : [evidence, compliance, terms].join(' ')
+}
 
 async function post(path, payload, key = '') {
   const headers = { 'Content-Type': 'application/json' }
@@ -74,7 +84,7 @@ async function main() {
   const question = findField(reply, ['question', 'scout_question', 'scout'], nonempty)
   if (number === undefined || !key) throw new Error('Missing Wayin number or key')
 
-  // The evidence and compliance answer stays the same for every scout question.
+  const answer = answerFor(question)
   const result = await post('/v1/wayin/' + number + '/answer', { answer }, key)
   const receipt = findField(result, ['the_receipt'], nonempty)
   if (!receipt) throw new Error(question ? 'No receipt after scout question' : 'Missing receipt')

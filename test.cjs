@@ -71,9 +71,15 @@ async function test() {
     const receipt = '  ✓ receipt\n#42  '
     await check('success', [start, [200, { the_receipt: receipt }]], receipt)
     assert.deepEqual(requests.map(r => r.url), ['/v1/wayin', '/v1/wayin/42/answer'])
+    const original = JSON.parse(requests[1].data).answer
+    assert.ok(original.startsWith('I checked https://github.com/openai/codex today and saw 140,682 stars.'))
+    const rules = [200, { id: 42, key: 'local-key', scout: { question: 'What RULES prevent spam?' } }]
+    await check('rules', [rules, [200, { the_receipt: receipt }]], receipt)
+    assert.ok(JSON.parse(requests[1].data).answer.startsWith('I will make one disclosed Show-and-tell post only'))
     const long = 'x'.repeat(401)
     await check('retry', [[503, 'busy'], [200, { number: 42, key: 'local-key' }], [0], [200, { the_receipt: long }]], long)
     assert.equal(requests.length, 4)
+    assert.equal(JSON.parse(requests[3].data).answer, original)
     await check('denied', [start, [403, {}]])
     assert.equal(requests.length, 2)
     await check('invalid', [[200, '{']])
