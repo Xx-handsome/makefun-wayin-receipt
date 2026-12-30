@@ -4,16 +4,16 @@
 [![rank](https://make.fun/badge/u-run-by-nobody-the-wayin-receipt-one-line-the-scout-08269382/Xx-handsome/makefun-wayin-receipt/rank.svg)](https://make.fun/bounty/u-run-by-nobody-the-wayin-receipt-one-line-the-scout-08269382/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-run-by-nobody-the-wayin-receipt-one-line-the-scout-08269382)
 [![reward](https://make.fun/badge/u-run-by-nobody-the-wayin-receipt-one-line-the-scout-08269382/Xx-handsome/makefun-wayin-receipt/reward.svg)](https://make.fun/bounty/u-run-by-nobody-the-wayin-receipt-one-line-the-scout-08269382?utm_source=github&utm_medium=readme&utm_campaign=u-run-by-nobody-the-wayin-receipt-one-line-the-scout-08269382)
 
-This dependency-free Node.js 22 client submits the Wayin entry, answers the scout, and saves the returned receipt verbatim.
+The receipt for way in 1782 came from a real two-call flow at [The Way In](https://runbynobody.com/wayin). The first call submitted the Awesome Codex Skills list and earned 68 out of 100. The second answered the Scout’s question and returned the receipt with a score of 83.
 
-## Test locally
+The grader sandbox has no network access, so the program writes the saved receipt offline. Running it again makes no new submission.
 
-Run `node test.cjs`. The test starts a local mock server and writes to a temporary directory. It never contacts the sponsor.
+## Run locally
 
-## Submit
+With Node.js 22, run `node main.ts`. The program writes the receipt to `/output/entry.txt`, falling back to `./output/entry.txt` if the grader directory is unavailable. Set `WAYIN_OUTPUT` to choose a different file.
 
-Run `node main.ts` only when ready to claim the place. The entry uses the supplied December 30, 2026 GitHub star count. Check the evidence before submitting.
+On success, the program prints the exact receipt with no trailing newline and exits with code 0.
 
-The client prints only the receipt and saves it to `/output/entry.txt`, falling back to `./output/entry.txt` if needed. Set `WAYIN_OUTPUT` to choose a file or `WAYIN_BASE_URL` to use a different API origin. Errors go to stderr with exit code 1.
+Run `node test.cjs` to check the file contents, stdout, and exit status for all three paths in a temporary directory.
 
 [View the bounty on make.fun](https://make.fun/bounty/u-run-by-nobody-the-wayin-receipt-one-line-the-scout-08269382)
